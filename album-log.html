@@ -1,0 +1,445 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap');
+
+  .al-wrap {
+    font-family: 'Open Sans', sans-serif;
+    background: #F1F1F1;
+    color: #0B5CA0;
+    padding: 2rem;
+    border-radius: 14px;
+  }
+
+  .al-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 1.75rem;
+    border-bottom: 2px solid #0BC3D8;
+    padding-bottom: 1.25rem;
+  }
+  .al-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #0B5CA0;
+    margin: 0;
+  }
+  .al-sub {
+    font-size: 12px;
+    color: #0BA1DA;
+    margin-top: 4px;
+    letter-spacing: 0.03em;
+    font-weight: 600;
+  }
+  .al-count {
+    font-size: 13px;
+    color: #0B5CA0;
+    text-align: right;
+    opacity: 0.7;
+  }
+  .al-count b { color: #0B5CA0; font-size: 20px; display: block; opacity: 1; }
+
+  .al-add-btn {
+    background: #0B5CA0;
+    color: #FFFFFF;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Open Sans', sans-serif;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .al-add-btn:hover { background: #0BA1DA; }
+
+  .al-form {
+    background: #FFFFFF;
+    border: 2px solid #0BC3D8;
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+    display: none;
+  }
+  .al-form.open { display: block; }
+  .al-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .al-form label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #0B5CA0;
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+  }
+  .al-form input {
+    width: 100%;
+    background: #F1F1F1;
+    border: 2px solid #0BC3D8;
+    color: #0B5CA0;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: 'Open Sans', sans-serif;
+    box-sizing: border-box;
+  }
+  .al-form input:focus { outline: none; border-color: #0B5CA0; }
+
+  .al-star-picker { display: flex; gap: 4px; margin-top: 2px; }
+  .al-star-picker span { font-size: 22px; cursor: pointer; color: #E3E3E3; user-select: none; }
+  .al-star-picker span.on { color: #F0C63F; }
+
+  .al-form-actions { display: flex; gap: 10px; margin-top: 4px; }
+  .al-save-btn, .al-cancel-btn {
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    font-family: 'Open Sans', sans-serif;
+  }
+  .al-save-btn { background: #F0C63F; color: #0B5CA0; }
+  .al-cancel-btn { background: transparent; color: #0B5CA0; border: 2px solid #0BC3D8; }
+
+  .al-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 16px;
+  }
+  .al-card {
+    background: #FFFFFF;
+    border: 2px solid #0BC3D8;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+  }
+  .al-cover {
+    width: 100%;
+    aspect-ratio: 1;
+    background: #F1F1F1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0BA1DA;
+    font-size: 12px;
+    overflow: hidden;
+  }
+  .al-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .al-card-body { padding: 10px 12px 12px; }
+  .al-card-title { font-size: 13px; font-weight: 700; margin: 0 0 2px; line-height: 1.3; color: #0B5CA0; }
+  .al-card-artist { font-size: 12px; color: #0BA1DA; margin: 0 0 8px; font-weight: 600; }
+  .al-card-stars { color: #F0C63F; font-size: 13px; letter-spacing: 1px; }
+  .al-card-stars .off { color: #E3E3E3; }
+  .al-delete {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: #0B5CA0;
+    border: none;
+    color: #FFFFFF;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .al-card:hover .al-delete { display: flex; }
+
+  .al-empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #0B5CA0;
+    opacity: 0.6;
+  }
+  .al-empty p:first-child { font-size: 15px; color: #0B5CA0; margin-bottom: 4px; font-weight: 700; opacity: 1; }
+  .al-empty p { font-size: 13px; margin: 0; }
+
+  .al-wishlist-section {
+    margin-top: 2rem;
+    border-top: 2px solid #0BC3D8;
+    padding-top: 1.5rem;
+  }
+  .al-wishlist-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+  .al-wishlist-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0B5CA0;
+    margin: 0;
+  }
+  .al-wishlist-status {
+    font-size: 11px;
+    color: #0BA1DA;
+    font-style: italic;
+  }
+  .al-wishlist-pad {
+    width: 100%;
+    min-height: 160px;
+    background: #FFFFFF;
+    border: 2px solid #0BC3D8;
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #0B5CA0;
+    box-sizing: border-box;
+    resize: vertical;
+  }
+  .al-wishlist-pad:focus { outline: none; border-color: #0B5CA0; }
+  .al-wishlist-pad::placeholder { color: #0B5CA0; opacity: 0.4; }
+</style>
+
+<div class="al-wrap">
+  <div class="al-header">
+    <div>
+      <p class="al-title">Listening log</p>
+      <p class="al-sub">every record, rated</p>
+    </div>
+    <div style="display:flex; align-items:center; gap: 20px;">
+      <div class="al-count">
+        <b id="al-count-num">0</b>
+        logged
+      </div>
+      <button class="al-add-btn" id="al-toggle-form">+ Log album</button>
+    </div>
+  </div>
+
+  <div class="al-form" id="al-form">
+    <div class="al-form-row">
+      <div>
+        <label>Album title</label>
+        <input type="text" id="al-input-title" placeholder="In Rainbows" />
+      </div>
+      <div>
+        <label>Artist</label>
+        <input type="text" id="al-input-artist" placeholder="Radiohead" />
+      </div>
+    </div>
+    <div class="al-form-row">
+      <div>
+        <label>Cover image URL (optional)</label>
+        <input type="text" id="al-input-cover" placeholder="https://..." />
+      </div>
+      <div>
+        <label>Year (optional)</label>
+        <input type="text" id="al-input-year" placeholder="2007" inputmode="numeric" maxlength="4" />
+      </div>
+    </div>
+    <div class="al-form-row">
+      <div>
+        <label>Rating</label>
+        <div class="al-star-picker" id="al-star-picker">
+          <span data-v="1">★</span><span data-v="2">★</span><span data-v="3">★</span><span data-v="4">★</span><span data-v="5">★</span>
+        </div>
+      </div>
+    </div>
+    <div class="al-form-actions">
+      <button class="al-save-btn" id="al-save">Save</button>
+      <button class="al-cancel-btn" id="al-cancel">Cancel</button>
+    </div>
+  </div>
+
+  <div id="al-grid" class="al-grid"></div>
+  <div id="al-empty" class="al-empty" style="display:none;">
+    <p>No albums logged yet.</p>
+    <p>Add the first one above.</p>
+  </div>
+
+  <div class="al-wishlist-section">
+    <div class="al-wishlist-header">
+      <p class="al-wishlist-title">To listen to</p>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="al-wishlist-status" id="al-wishlist-status"></span>
+        <button class="al-cancel-btn" id="al-wishlist-save-btn" style="padding:4px 12px; font-size:12px;">Save</button>
+      </div>
+    </div>
+    <textarea class="al-wishlist-pad" id="al-wishlist-pad" placeholder="Jot down albums you want to check out later..."></textarea>
+  </div>
+</div>
+
+<script>
+(function() {
+  const STORAGE_KEY = 'album-log-entries';
+  const WISHLIST_KEY = 'album-log-wishlist';
+  let albums = [];
+  let currentRating = 0;
+  let wishlistTimer = null;
+
+  const form = document.getElementById('al-form');
+  const toggleBtn = document.getElementById('al-toggle-form');
+  const cancelBtn = document.getElementById('al-cancel');
+  const saveBtn = document.getElementById('al-save');
+  const grid = document.getElementById('al-grid');
+  const empty = document.getElementById('al-empty');
+  const countNum = document.getElementById('al-count-num');
+  const starPicker = document.getElementById('al-star-picker');
+  const titleInput = document.getElementById('al-input-title');
+  const artistInput = document.getElementById('al-input-artist');
+  const coverInput = document.getElementById('al-input-cover');
+  const yearInput = document.getElementById('al-input-year');
+  const wishlistPad = document.getElementById('al-wishlist-pad');
+  const wishlistStatus = document.getElementById('al-wishlist-status');
+  const wishlistSaveBtn = document.getElementById('al-wishlist-save-btn');
+
+  function setRating(v) {
+    currentRating = v;
+    [...starPicker.children].forEach(s => {
+      s.classList.toggle('on', parseInt(s.dataset.v) <= v);
+    });
+  }
+  starPicker.addEventListener('click', (e) => {
+    if (e.target.dataset.v) setRating(parseInt(e.target.dataset.v));
+  });
+
+  function resetForm() {
+    titleInput.value = '';
+    artistInput.value = '';
+    coverInput.value = '';
+    yearInput.value = '';
+    setRating(0);
+  }
+
+  toggleBtn.addEventListener('click', () => {
+    form.classList.toggle('open');
+    if (form.classList.contains('open')) titleInput.focus();
+  });
+  cancelBtn.addEventListener('click', () => {
+    form.classList.remove('open');
+    resetForm();
+  });
+
+  function starsMarkup(rating) {
+    let out = '';
+    for (let i = 1; i <= 5; i++) {
+      out += i <= rating ? '★' : '<span class="off">★</span>';
+    }
+    return out;
+  }
+
+  function render() {
+    grid.innerHTML = '';
+    countNum.textContent = albums.length;
+    if (albums.length === 0) {
+      empty.style.display = 'block';
+      return;
+    }
+    empty.style.display = 'none';
+    const sorted = [...albums].sort((a, b) => b.addedAt - a.addedAt);
+    sorted.forEach(a => {
+      const card = document.createElement('div');
+      card.className = 'al-card';
+      card.innerHTML = `
+        <button class="al-delete" data-id="${a.id}" aria-label="Delete">×</button>
+        <div class="al-cover">${a.cover ? `<img src="${a.cover}" alt="${a.title} cover" onerror="this.parentElement.innerHTML='no cover'"/>` : 'no cover'}</div>
+        <div class="al-card-body">
+          <p class="al-card-title">${a.title}</p>
+          <p class="al-card-artist">${a.artist}${a.year ? ' · ' + a.year : ''}</p>
+          <div class="al-card-stars">${starsMarkup(a.rating)}</div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+    grid.querySelectorAll('.al-delete').forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+        const id = e.target.dataset.id;
+        albums = albums.filter(a => a.id !== id);
+        render();
+        await persist();
+      });
+    });
+  }
+
+  async function persist() {
+    try {
+      await window.storage.set(STORAGE_KEY, JSON.stringify(albums), false);
+    } catch (err) {
+      console.error('Storage error', err);
+    }
+  }
+
+  async function load() {
+    try {
+      const result = await window.storage.get(STORAGE_KEY, false);
+      albums = result ? JSON.parse(result.value) : [];
+    } catch (err) {
+      albums = [];
+    }
+    render();
+  }
+
+  saveBtn.addEventListener('click', async () => {
+    const title = titleInput.value.trim();
+    const artist = artistInput.value.trim();
+    if (!title || !artist) {
+      titleInput.style.borderColor = title ? '#0BC3D8' : '#0B5CA0';
+      artistInput.style.borderColor = artist ? '#0BC3D8' : '#0B5CA0';
+      return;
+    }
+    const entry = {
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      title,
+      artist,
+      cover: coverInput.value.trim(),
+      year: yearInput.value.trim(),
+      rating: currentRating,
+      addedAt: Date.now()
+    };
+    albums.push(entry);
+    render();
+    form.classList.remove('open');
+    resetForm();
+    await persist();
+  });
+
+  async function loadWishlist() {
+    try {
+      const result = await window.storage.get(WISHLIST_KEY, false);
+      wishlistPad.value = result ? result.value : '';
+    } catch (err) {
+      wishlistPad.value = '';
+    }
+  }
+
+  async function saveWishlistNow() {
+    try {
+      await window.storage.set(WISHLIST_KEY, wishlistPad.value, false);
+      wishlistStatus.textContent = 'Saved';
+      setTimeout(() => { wishlistStatus.textContent = ''; }, 1500);
+    } catch (err) {
+      wishlistStatus.textContent = 'Could not save';
+      console.error('Wishlist storage error', err);
+    }
+  }
+
+  wishlistPad.addEventListener('input', () => {
+    wishlistStatus.textContent = 'Saving...';
+    clearTimeout(wishlistTimer);
+    wishlistTimer = setTimeout(saveWishlistNow, 600);
+  });
+
+  wishlistPad.addEventListener('blur', () => {
+    clearTimeout(wishlistTimer);
+    saveWishlistNow();
+  });
+
+  wishlistSaveBtn.addEventListener('click', () => {
+    clearTimeout(wishlistTimer);
+    wishlistStatus.textContent = 'Saving...';
+    saveWishlistNow();
+  });
+
+  load();
+  loadWishlist();
+})();
+</script>
